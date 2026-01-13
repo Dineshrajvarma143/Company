@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Candidate List</h2>
+
+    <table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for c in candidates %}
+    <tr>
+        <td>{{ c.full_name }}</td>
+        <td>{{ c.position_applied }}</td>
+        <td>{{ c.status }}</td>
+        <td>
+            <a href="/hr/recruitment/update/{{ c.id }}/">Update</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </table>
+
+</body>
+</html>
